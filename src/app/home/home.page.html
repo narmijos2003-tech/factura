@@ -1,20 +1,72 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Facturación Pro</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Producto</ion-label>
+        <ion-input type="text" [(ngModel)]="nombreInput" placeholder="Ej. Manzanas"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Cantidad</ion-label>
+        <ion-input type="number" [(ngModel)]="cantidadInput" placeholder="0"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Precio Unitario</ion-label>
+        <ion-input type="number" [(ngModel)]="precioInput" placeholder="0.00"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" (click)="agregarProducto()" class="ion-margin-top">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Agregar a la Factura
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <h6 class="ion-padding-start" *ngIf="listaProductos.length > 0">Productos en Carrito</h6>
+  
+  <ion-list lines="inset">
+    <ion-item-sliding *ngFor="let item of listaProductos; let i = index">
+      <ion-item>
+        <ion-label>
+          <h2>{{ item.nombre }}</h2>
+          <p>{{ item.cantidad }} x ${{ item.precio | number:'1.2-2' }}</p>
+        </ion-label>
+        <ion-note slot="end" color="dark">
+          ${{ item.subtotal | number:'1.2-2' }}
+        </ion-note>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="borrarProducto(i)">
+          <ion-icon name="trash" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-card *ngIf="listaProductos.length > 0" color="success">
+    <ion-item lines="none" color="success">
+      <ion-label>
+        <h1 style="font-weight: bold;">TOTAL FACTURA</h1>
+      </ion-label>
+      <ion-text slot="end">
+        <h1 style="font-weight: bold;">${{ totalFactura | number:'1.2-2' }}</h1>
+      </ion-text>
+    </ion-item>
+  </ion-card>
+  <div class="ion-padding-vertical" *ngIf="listaProductos.length > 0">
+    <ion-button expand="block" color="secondary" (click)="generarFactura()">
+      <ion-icon name="receipt-outline" slot="start"></ion-icon>
+      GENERAR FACTURA
+    </ion-button>
+    
+    <p class="ion-text-center" style="font-size: 0.8rem; color: gray;">
+      * Al presionar, los datos se imprimirán en consola.
+    </p>
   </div>
 </ion-content>
